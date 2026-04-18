@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=5">
+    <meta name="description" content="Advanced AI Voice Assistant with Control Panel - Atheena AGI">
+    <meta name="theme-color" content="#16213e">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Atheena">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><rect fill='%2316213e' width='192' height='192'/><circle cx='96' cy='96' r='60' fill='%2300d4ff'/></svg>">
+    <meta name="mobile-optimized" content="width">
+    <meta name="HandheldFriendly" content="true">
+    <title>Atheena AGI Assistant</title>
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="dashboard">
+        <header class="dashboard-header">
+            <div class="header-content">
+                <h1><i class="fas fa-brain"></i> Atheena AGI Assistant</h1>
+                <div class="status-indicator">
+                    <span class="status-dot"></span>
+                    <span class="status-text">Online</span>
+                </div>
+            </div>
+        </header>
+
+        <main class="dashboard-main">
+            <aside class="sidebar">
+                <nav class="sidebar-nav">
+                    <ul>
+                        <li><a href="#dashboard" class="nav-link active"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+                        <li><a href="#voice" class="nav-link"><i class="fas fa-microphone"></i> Voice Control</a></li>
+                        <li><a href="#settings" class="nav-link"><i class="fas fa-cog"></i> Settings</a></li>
+                        <li><a href="#analytics" class="nav-link"><i class="fas fa-chart-line"></i> Analytics</a></li>
+                        <li><a href="#logs" class="nav-link"><i class="fas fa-file-alt"></i> Activity Logs</a></li>
+                    </ul>
+                </nav>
+            </aside>
+
+            <section class="main-content">
+                <div class="content-wrapper">
+                    <div id="dashboard" class="content active">
+                        <h2>Assistant Overview</h2>
+                        <div class="stats-grid">
+                            <div class="stat-card">
+                                <i class="fas fa-robot"></i>
+                                <div>
+                                    <h3>Active Sessions</h3>
+                                    <p class="stat-number" id="activeSessions">0</p>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <i class="fas fa-tasks"></i>
+                                <div>
+                                    <h3>Tasks Completed</h3>
+                                    <p class="stat-number" id="tasksCompleted">0</p>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <i class="fas fa-lightbulb"></i>
+                                <div>
+                                    <h3>Insights Generated</h3>
+                                    <p class="stat-number" id="insightsGenerated">0</p>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <i class="fas fa-clock"></i>
+                                <div>
+                                    <h3>Uptime</h3>
+                                    <p class="stat-number" id="uptime">00:00:00</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="recent-activity">
+                            <h3>Recent Activity</h3>
+                            <div class="activity-list" id="activityList">
+                                <div class="activity-item">
+                                    <i class="fas fa-circle activity-dot"></i>
+                                    <span>Assistant started</span>
+                                    <span class="activity-time">Just now</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="voice" class="content">
+                        <h2>Voice Control</h2>
+                        <div class="voice-interface">
+                            <div class="voice-status">
+                                <div id="listeningIndicator" class="listening-indicator hidden">
+                                    <i class="fas fa-microphone"></i>
+                                    <span>Listening...</span>
+                                </div>
+                                <div id="speakingIndicator" class="speaking-indicator hidden">
+                                    <i class="fas fa-volume-up"></i>
+                                    <span>Speaking...</span>
+                                </div>
+                            </div>
+                            <div class="voice-actions">
+                                <button id="startVoice" class="btn btn-primary">
+                                    <i class="fas fa-play"></i> Start Listening
+                                </button>
+                                <button id="stopVoice" class="btn btn-secondary hidden">
+                                    <i class="fas fa-stop"></i> Stop Listening
+                                </button>
+                            </div>
+                            <div class="voice-output">
+                                <h3>Conversation</h3>
+                                <div id="conversation" class="conversation-log"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="settings" class="content">
+                        <h2>Assistant Settings</h2>
+                        <div class="settings-grid">
+                            <div class="setting-card">
+                                <h3>Voice Preferences</h3>
+                                <div class="setting-item">
+                                    <label>Voice Type</label>
+                                    <select id="voiceType">
+                                        <option value="female">Female</option>
+                                        <option value="male">Male</option>
+                                        <option value="neutral">Neutral</option>
+                                    </select>
+                                </div>
+                                <div class="setting-item">
+                                    <label>Response Speed</label>
+                                    <input type="range" id="responseSpeed" min="1" max="10" value="5">
+                                    <span id="speedValue">5x</span>
+                                </div>
+                            </div>
+                            <div class="setting-card">
+                                <h3>Security</h3>
+                                <div class="setting-item">
+                                    <label>Voice Lock</label>
+                                    <label class="switch">
+                                        <input type="checkbox" id="voiceLock">
+                                        <span class="slider"></span>
+                                    </label>
+                                </div>
+                                <div class="setting-item">
+                                    <label>Auto-lock</label>
+                                    <input type="checkbox" id="autoLock">
+                                </div>
+                            </div>
+                            <div class="setting-card">
+                                <h3>Integration</h3>
+                                <div class="setting-item">
+                                    <label>Web Search</label>
+                                    <label class="switch">
+                                        <input type="checkbox" id="webSearch" checked>
+                                        <span class="slider"></span>
+                                    </label>
+                                </div>
+                                <div class="setting-item">
+                                    <label>Calendar Sync</label>
+                                    <label class="switch">
+                                        <input type="checkbox" id="calendarSync">
+                                        <span class="slider"></span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="analytics" class="content">
+                        <h2>Performance Analytics</h2>
+                        <div class="analytics-container">
+                            <div class="chart-container">
+                                <canvas id="performanceChart"></canvas>
+                            </div>
+                            <div class="metric-cards">
+                                <div class="metric-card">
+                                    <h4>Accuracy Rate</h4>
+                                    <div class="metric-value" id="accuracyRate">95%</div>
+                                    <div class="metric-trend positive">+2.3%</div>
+                                </div>
+                                <div class="metric-card">
+                                    <h4>Response Time</h4>
+                                    <div class="metric-value" id="responseTime">1.2s</div>
+                                    <div class="metric-trend negative">-0.4s</div>
+                                </div>
+                                <div class="metric-card">
+                                    <h4>User Satisfaction</h4>
+                                    <div class="metric-value" id="satisfaction">4.8/5</div>
+                                    <div class="metric-trend positive">+0.1</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="logs" class="content">
+                        <h2>Activity Logs</h2>
+                        <div class="logs-container">
+                            <div class="log-controls">
+                                <input type="text" id="searchLogs" placeholder="Search logs...">
+                                <select id="logFilter">
+                                    <option value="all">All Logs</option>
+                                    <option value="voice">Voice Commands</option>
+                                    <option value="system">System Events</option>
+                                    <option value="errors">Errors</option>
+                                </select>
+                            </div>
+                            <div class="log-list" id="logList"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="dashboard-footer">
+            <div class="footer-content">
+                <p>&copy; 2026 Atheena AGI Assistant. All rights reserved.</p>
+                <div class="version-info">Version 1.0.0</div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Service Worker Registration for PWA
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', function() {
+                navigator.serviceWorker.register('service-worker.js')
+                    .then(function(registration) {
+                        console.log('Service Worker registered:', registration);
+                    })
+                    .catch(function(error) {
+                        console.log('Service Worker registration failed:', error);
+                    });
+            });
+
+            // Handle updates
+            navigator.serviceWorker.addEventListener('controllerchange', function() {
+                console.log('Service Worker updated');
+            });
+        }
+
+        // Request notification permission for PWA
+        if ('Notification' in window && Notification.permission === 'default') {
+            Notification.requestPermission();
+        }
+
+        // Add to home screen prompt
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            let deferredPrompt = e;
+            // You can show a custom install button here if needed
+            setTimeout(() => {
+                if (deferredPrompt) {
+                    deferredPrompt.prompt();
+                }
+            }, 30000);
+        });
+    </script>
+</body>
+</html>
